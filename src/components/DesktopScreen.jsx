@@ -68,14 +68,15 @@ function tagIcon(tag) {
   return m[tag] || "";
 }
 
-const PROJECT_FILTERS = ["All", "AI/RAG", "Full-Stack", "ML", "Tooling"];
+const PROJECT_FILTERS = ["All", "AI/RAG", "Full-Stack", "ML", "Tooling", "Security & QA"];
 function matchesProjectFilter(section, filter) {
   if (filter === "All") return true;
   const h = section.heading;
   if (filter === "AI/RAG") return h.includes("RAG");
   if (filter === "Full-Stack") return h.includes("Khadamati") || h.includes("LiraTrack");
   if (filter === "ML") return h.includes("ASL");
-  if (filter === "Tooling") return h.includes("Compiler");
+  if (filter === "Tooling") return h.includes("Compiler") || h.includes("Security") || h.includes("QA Orchestrator");
+  if (filter === "Security & QA") return h.includes("Security") || h.includes("QA Orchestrator");
   return true;
 }
 

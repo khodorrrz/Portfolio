@@ -16,6 +16,38 @@ export const FOLDER_CONTENT = {
   ],
   Projects: [
     {
+      heading: "Security Agent — Autonomous 22-Phase Security Review Orchestrator",
+      meta: "Python, PowerShell, Node.js, Semgrep, Trivy, Gitleaks, Nuclei, CVSS, OWASP ASVS | Security Platform",
+      body: "A deterministic 22-phase security review orchestrator for web apps and APIs — runs static tools, builds an attack model, dispatches focused hunters, blind-verifies every finding, and produces one ledger-derived report where every number is computed.",
+      items: [
+        "Built a DAG engine where config/lifecycle.json is the source of truth — 22 phases across discovery, verification, reporting — single active phase lease, 32-transition finding state machine, atomic staging to final.",
+        "Implemented inventory, reachability grounding, and app graph from one scan — maps routes, sinks, and imports to flag unreachable dead code and to query public sinks and shared sink classes.",
+        "Wired fail-closed engagement, coverage to OWASP ASVS/WSTG/API Top 10, and evidence bundles with redaction and SHA-256 — report is ledger-derived, not hand-typed, private research with sanitized report on request.",
+      ],
+      links: [
+        {
+          href: "https://github.com/khodorrHajj/Security-Agent",
+          label: "GitHub (Private)",
+        },
+      ],
+    },
+    {
+      heading: "QA Orchestrator — Autonomous White-Box Playwright Audit Engine",
+      meta: "PowerShell, Playwright, TypeScript, JSON Schema, React, Express | QA Platform",
+      body: "A white-box, code-aware QA audit engine for local web apps — reads source, plans against it, drives a real browser through every page and role, and produces a ledger-derived report with permanent Playwright regression tests.",
+      items: [
+        "Built a 6-phase deterministic engine with DFS tree traversal — serial leaves, parallel FE/BE wiring children — wiring inventory becomes the census the gates enforce.",
+        "Enforced 6 anti-glance gates on every page: census, checklist, before/after evidence, sentinels, interaction ratio, and mutation — a page that only looks tested cannot pass.",
+        "Derived QA-REPORT.md and coverage directly from the ledger, generated permanent specs from passing scenarios, and made results reproducible with atomic writes and Ajv validation.",
+      ],
+      links: [
+        {
+          href: "https://github.com/khodorrHajj/QA-Orchestrator",
+          label: "GitHub",
+        },
+      ],
+    },
+    {
       heading: "Multi-Tenant RAG Platform",
       meta: "React, FastAPI, PostgreSQL, Docker, Redis, JWT | Full-Stack AI/RAG",
       body: "A multi-tenant RAG platform that enables users to upload PDFs and receive cited, LLM-generated answers.",
