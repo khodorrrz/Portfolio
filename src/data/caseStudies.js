@@ -43,21 +43,23 @@ export const CASE_STUDIES = {
 `,
   },
   liraTrack: {
-    title: "LiraTrack — Personal Finance Application",
+    title: "LiraTrack on Azure — Dockerized Full-Stack App with CI/CD",
     repo: "https://github.com/khodorrHajj/Lebanese_Finance_Tracker",
     challenge:
-      "Mixed LBP/USD wallets in Lebanon — receipts, SMS, and bilingual UX needed.",
+      "Deploy a dual-currency finance app on Azure with secure secrets, managed identities and repeatable CI/CD.",
     solution:
-      "OCR receipt scanning, SMS transaction drafts, bilingual support, PDF exports, OAuth/JWT + optional TOTP 2FA.",
-    stack: "TypeScript, Next.js, React, FastAPI, PostgreSQL, Docker",
-    architecture: "Next.js → FastAPI → PostgreSQL, Docker Compose",
-    impact: "Handles dual-currency reality; OCR + SMS drafts reduce manual entry.",
+      "Dockerized the FastAPI/Next.js app, built an Azure DevOps pipeline on a self-hosted VM agent, pushed images to ACR, and deployed to App Service and a Python Function App.",
+    stack: "Azure DevOps, Docker, ACR, App Service, Azure Functions, Azure SQL, Key Vault, Application Insights",
+    architecture: "Azure DevOps agent → ACR → App Service (API/web) + Function App; Azure SQL via Key Vault-backed managed identity.",
+    impact: "Build 1m18s, deploy 3m37s; secrets removed from config; TLS enforced; monitoring and budget alerts.",
     diagramText: `
-[ Next.js (TS) ] ──> [ FastAPI ] ──> [ PostgreSQL ]
-       │                  │
-  [ OCR / SMS drafts ] [ JWT + TOTP 2FA / OAuth ]
-       │                  │
-              [ PDF Exports / i18n ]
+[ Azure DevOps agent ] -> [ ACR ] -> [ App Service: web + API ]
+        |                                  |
+        +----------> [ Function App ]      |
+                             |             |
+                    [ Azure SQL ] <--------+
+                             |
+               [ Key Vault + managed identity ]
 `,
   },
   asl: {
