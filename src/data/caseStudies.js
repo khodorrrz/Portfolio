@@ -1,5 +1,5 @@
 // Future blog / case study data. Not rendered yet — placeholder for blog route.
-// Each entry keyed by project slug. Keep in sync with src/data/content.jsx Projects.
+// Each entry keyed by project slug. Keep in sync with src/data/content.js Projects.
 
 export const CASE_STUDIES = {
   rag: {

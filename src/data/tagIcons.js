@@ -1,0 +1,38 @@
+const TAG_ICONS = {
+  JavaScript: "🟨",
+  TypeScript: "🔷",
+  Python: "🐍",
+  PHP: "🐘",
+  "C++": "⚙️",
+  "C#": "♯",
+  SQL: "🗄️",
+  CSS: "🎨",
+  React: "⚛️",
+  "Next.js": "▲",
+  "React Three Fiber": "🧊",
+  "Three.js": "🎮",
+  "Tailwind CSS": "🌬️",
+  FastAPI: "⚡",
+  "REST API": "🔌",
+  "JWT Authentication": "🔑",
+  OAuth: "🔐",
+  Bcrypt: "🔒",
+  PostgreSQL: "🐘",
+  MySQL: "🐬",
+  MongoDB: "🍃",
+  PyTorch: "🔥",
+  MediaPipe: "🤚",
+  OpenCV: "👁️",
+  "scikit-learn": "📊",
+  Docker: "🐳",
+  Git: "🔧",
+  pytest: "🧪",
+  Redis: "🧰",
+  JWT: "🔑",
+  Laravel: "🔶",
+  Stripe: "💳",
+};
+
+export function getTagIcon(tag) {
+  return TAG_ICONS[tag] || "";
+}

@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useRef } from "react";
-import { Center, Html, useGLTF, useProgress } from "@react-three/drei";
+import { useEffect, useMemo, useRef } from "react";
+import { Center, useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import {
@@ -10,16 +10,16 @@ import {
   DESK_LIGHT_TARGET_POSITION,
   DESK_LIGHT_POOL_POSITION,
   DESK_LIGHT_POOL_RADIUS,
-} from "../data/constants.js";
+} from "../../config/scene.js";
 import {
   getProjectedMeshRect,
   getScreenFocusCameraState,
-} from "../utils/geometry.js";
+} from "../../utils/geometry.js";
 import {
   materialMatchesName,
   cloneAndWarmBulbMaterial,
   createDeskLightPoolTexture,
-} from "../utils/lights.js";
+} from "../../utils/lights.js";
 
 export function Model({
   isMobile,
@@ -340,24 +340,3 @@ export function Model({
 }
 
 useGLTF.preload(MODEL_PATH);
-
-export function ModelLoader() {
-  const { progress } = useProgress();
-  return (
-    <Html center>
-      <div
-        style={{
-          color: "#fff",
-          background: "rgba(0,0,0,0.7)",
-          padding: "0.5rem 0.8rem",
-          whiteSpace: "nowrap",
-          fontFamily: "Inter, system-ui, sans-serif",
-          fontSize: "0.9rem",
-          borderRadius: "4px",
-        }}
-      >
-        Loading 3D room… {Math.round(progress)}%
-      </div>
-    </Html>
-  );
-}

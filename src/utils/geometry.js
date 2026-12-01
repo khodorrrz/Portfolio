@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { ROOM_CAMERA_POSITION } from "../data/constants.js";
+import { ROOM_CAMERA_POSITION } from "../config/scene.js";
 
 export function getProjectedMeshRect(mesh, camera, viewportSize) {
   const geometry = mesh.geometry;

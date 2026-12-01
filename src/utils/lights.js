@@ -2,7 +2,7 @@ import * as THREE from "three";
 import {
   LAMP_BULB_MATERIAL_NAME,
   LAMP_LIGHT_COLOR,
-} from "../data/constants.js";
+} from "../config/scene.js";
 
 export function materialMatchesName(material, name) {
   if (!material) return false;
@@ -55,13 +55,4 @@ export function createDeskLightPoolTexture() {
   texture.needsUpdate = true;
 
   return texture;
-}
-
-export function makeInvisibleButClickable(material) {
-  if (!material) return;
-
-  material.transparent = true;
-  material.opacity = 0;
-  material.depthWrite = false;
-  material.needsUpdate = true;
 }
